@@ -309,6 +309,31 @@ class TestCapitalControls(TransactionCase):
             ('action', '=', 'proposal'),
         ]))
 
+    def test_dashboard_menu_opens_the_readers_company_dashboard(self):
+        dashboards = self.env['nexora.executive.dashboard'].create([
+            {'name': 'Test Lumen dashboard', 'company_id': self.company.id},
+            {'name': 'Test Other dashboard', 'company_id': self.other.id},
+        ])
+        dashboard_by_company = {dashboard.company_id: dashboard for dashboard in dashboards}
+        menu_action = self.env.ref('nexora_capital.menu_nexora_dashboard').action
+
+        for user in (self.board, self.cfo, self.ceo, self.pm_b):
+            with self.subTest(user=user.login):
+                action = menu_action.with_user(user).with_context(
+                    allowed_company_ids=user.company_ids.ids,
+                ).run()
+                self.assertEqual(action['res_model'], 'nexora.executive.dashboard')
+                self.assertEqual(action['res_id'], dashboard_by_company[user.company_id].id)
+
+    def test_dashboard_menu_rejects_users_without_reader_role(self):
+        menu_action = self.env.ref('nexora_capital.menu_nexora_dashboard').action
+
+        for user in (self.ai, self.outsider):
+            with self.subTest(user=user.login), self.assertRaises(AccessError):
+                menu_action.with_user(user).with_context(
+                    allowed_company_ids=user.company_ids.ids,
+                ).run()
+
     def test_dashboard_uses_verified_sources_only(self):
         self.env['nexora.source.entry'].with_user(self.finance).with_context(allowed_company_ids=self.finance.company_ids.ids).create({
             'name': 'Verified invoice',
