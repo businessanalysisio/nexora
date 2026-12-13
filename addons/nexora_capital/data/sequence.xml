@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_capital_request" model="ir.sequence">
+        <field name="name">Nexora capital request</field>
+        <field name="code">nexora.capital.request</field>
+        <field name="prefix">CAP/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_disbursement" model="ir.sequence">
+        <field name="name">Nexora disbursement</field>
+        <field name="code">nexora.disbursement</field>
+        <field name="prefix">DSB/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

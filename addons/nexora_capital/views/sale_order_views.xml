@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_nexora" model="ir.ui.view">
+        <field name="name">sale.order.form.nexora.contract</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Nexora contract" name="nexora_contract">
+                    <group>
+                        <field name="nexora_is_contract"/>
+                        <field name="nexora_project_id"/>
+                        <field name="nexora_contract_value"/>
+                        <field name="nexora_contract_start"/>
+                        <field name="nexora_contract_end"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_nexora_contracts" model="ir.actions.act_window">
+        <field name="name">Contracts</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('nexora_is_contract', '=', True)]</field>
+        <field name="context">{'default_nexora_is_contract': True}</field>
+    </record>
+    <record id="action_nexora_customers" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('customer_rank', '&gt;', 0)]</field>
+    </record>
+    <record id="action_nexora_pipeline" model="ir.actions.act_window">
+        <field name="name">Pipeline</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+</odoo>

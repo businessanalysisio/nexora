@@ -1,0 +1,4 @@
+mcp==2.3.0
+uvicorn==0.56.0
+httpx==0.29.0
+pytest==9.2.0

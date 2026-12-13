@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_org_unit_list" model="ir.ui.view">
+        <field name="name">nexora.org.unit.list</field>
+        <field name="model">nexora.org.unit</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="manager_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_org_unit_form" model="ir.ui.view">
+        <field name="name">nexora.org.unit.form</field>
+        <field name="model">nexora.org.unit</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="parent_id"/>
+                        <field name="manager_id"/>
+                        <field name="active"/>
+                    </group>
+                    <field name="note"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_org_unit" model="ir.actions.act_window">
+        <field name="name">Organisation</field>
+        <field name="res_model">nexora.org.unit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,85 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-odoo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+      POSTGRES_DB: postgres
+    volumes:
+      - nexora-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-odoo} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  odoo:
+    image: odoo:20.0-20261203
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      PORT: "5432"
+      USER: ${POSTGRES_USER:-odoo}
+      PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+      ODOO_DB: ${ODOO_DB:-nexora}
+      ODOO_ADMIN_PASSWD: ${ODOO_ADMIN_PASSWD:-admin}
+      ODOO_ADMIN_USER_PASSWORD: ${ODOO_ADMIN_USER_PASSWORD:-admin}
+      NEXORA_DEMO_PASSWORD: ${NEXORA_DEMO_PASSWORD:-nexora-demo}
+    ports:
+      - "8069:8069"
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./scripts/odoo-init.sh:/usr/local/bin/odoo-init.sh:ro
+      - nexora-odoo:/var/lib/odoo
+    entrypoint: ["/bin/bash", "/usr/local/bin/odoo-init.sh"]
+    command: ["serve"]
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8069/web/health', timeout=5)"
+      interval: 15s
+      timeout: 10s
+      retries: 80
+      start_period: 60s
+    restart: unless-stopped
+
+  mcp:
+    build: ./services/mcp
+    depends_on:
+      odoo:
+        condition: service_healthy
+    environment:
+      ODOO_URL: http://odoo:8069
+      ODOO_DB: ${ODOO_DB:-nexora}
+      ODOO_USER: ${NEXORA_AI_LOGIN:-agent.reader@lumenforge.example}
+      ODOO_PASSWORD: ${NEXORA_DEMO_PASSWORD:-nexora-demo}
+      NEXORA_MCP_TOKEN: ${NEXORA_MCP_TOKEN:-nexora-demo-token}
+      NEXORA_RATE_LIMIT: ${NEXORA_RATE_LIMIT:-30}
+      NEXORA_RATE_WINDOW: ${NEXORA_RATE_WINDOW:-60}
+      NEXORA_QUERY_LOG: /var/log/nexora/query.log
+      PORT: "8080"
+    volumes:
+      - nexora-mcp-log:/var/log/nexora
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/ready', timeout=5)"
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  nexora-db:
+  nexora-odoo:
+  nexora-mcp-log:

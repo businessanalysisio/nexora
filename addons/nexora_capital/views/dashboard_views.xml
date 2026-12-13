@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dashboard_form" model="ir.ui.view">
+        <field name="name">nexora.executive.dashboard.form</field>
+        <field name="model">nexora.executive.dashboard</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Verified financial facts">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="verified_revenue"/>
+                            <field name="verified_cost"/>
+                            <field name="verified_margin"/>
+                            <field name="unverified_entry_count"/>
+                            <field name="projects_missing_sources"/>
+                        </group>
+                        <group string="Capital control">
+                            <field name="project_count"/>
+                            <field name="budget_total"/>
+                            <field name="capital_limit"/>
+                            <field name="pending_request_amount"/>
+                            <field name="approved_request_amount"/>
+                            <field name="disbursed_amount"/>
+                            <field name="open_request_count"/>
+                            <field name="variance_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="data_as_of"/>
+                        <field name="source_note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_open_dashboard" model="ir.actions.server">
+        <field name="name">Executive dashboard</field>
+        <field name="model_id" ref="model_nexora_executive_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.get_or_create_for_current_company()</field>
+    </record>
+</odoo>

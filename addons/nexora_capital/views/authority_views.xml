@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_authority_list" model="ir.ui.view">
+        <field name="name">nexora.authority.rule.list</field>
+        <field name="model">nexora.authority.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="group_id"/>
+                <field name="min_amount"/>
+                <field name="max_amount"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_authority_form" model="ir.ui.view">
+        <field name="name">nexora.authority.rule.form</field>
+        <field name="model">nexora.authority.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="group_id"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="min_amount"/>
+                        <field name="max_amount"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_authority" model="ir.actions.act_window">
+        <field name="name">Authority matrix</field>
+        <field name="res_model">nexora.authority.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

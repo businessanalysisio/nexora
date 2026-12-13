@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_proposal_list" model="ir.ui.view">
+        <field name="name">nexora.ai.proposal.list</field>
+        <field name="model">nexora.ai.proposal</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="author_id"/>
+                <field name="project_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_proposal_form" model="ir.ui.view">
+        <field name="name">nexora.ai.proposal.form</field>
+        <field name="model">nexora.ai.proposal</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_reviewed" type="object" string="Mark reviewed" class="btn-primary"
+                            invisible="state != 'draft'"
+                            groups="nexora_capital.group_reader"/>
+                    <button name="action_archive_proposal" type="object" string="Archive"
+                            invisible="state == 'archived'"
+                            groups="nexora_capital.group_reader"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,reviewed,archived"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        This is a draft for a person to read. Marking it reviewed does not approve capital, record a payment, or disburse funds.
+                    </div>
+                    <group>
+                        <field name="name"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="author_id"/>
+                        <field name="project_id"/>
+                        <field name="capital_request_id"/>
+                        <field name="idempotency_key"/>
+                        <field name="evidence_note"/>
+                    </group>
+                    <group>
+                        <field name="question"/>
+                        <field name="body"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_proposal" model="ir.actions.act_window">
+        <field name="name">Draft proposals</field>
+        <field name="res_model">nexora.ai.proposal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_nexora_root" name="Nexora" sequence="5"
+              groups="nexora_capital.group_reader,nexora_capital.group_ai"/>
+
+    <menuitem id="menu_nexora_dashboard" name="Dashboard" parent="menu_nexora_root"
+              action="action_open_dashboard" sequence="1"
+              groups="nexora_capital.group_reader"/>
+
+    <menuitem id="menu_nexora_crm" name="Customers" parent="menu_nexora_root" sequence="10"
+              groups="nexora_capital.group_reader"/>
+    <menuitem id="menu_nexora_pipeline" name="Pipeline" parent="menu_nexora_crm"
+              action="action_nexora_pipeline" sequence="1"/>
+    <menuitem id="menu_nexora_customers" name="Customers" parent="menu_nexora_crm"
+              action="action_nexora_customers" sequence="2"/>
+    <menuitem id="menu_nexora_contracts" name="Contracts" parent="menu_nexora_crm"
+              action="action_nexora_contracts" sequence="3"/>
+
+    <menuitem id="menu_nexora_delivery" name="Delivery" parent="menu_nexora_root" sequence="20"
+              groups="nexora_capital.group_reader"/>
+    <menuitem id="menu_nexora_projects" name="Projects" parent="menu_nexora_delivery"
+              action="action_nexora_projects" sequence="1"/>
+    <menuitem id="menu_nexora_budgets" name="Budgets" parent="menu_nexora_delivery"
+              action="action_budget" sequence="2"/>
+    <menuitem id="menu_nexora_org" name="Organisation" parent="menu_nexora_delivery"
+              action="action_org_unit" sequence="3"/>
+
+    <menuitem id="menu_nexora_capital" name="Capital" parent="menu_nexora_root" sequence="30"
+              groups="nexora_capital.group_reader,nexora_capital.group_ai"/>
+    <menuitem id="menu_nexora_requests" name="Requests" parent="menu_nexora_capital"
+              action="action_capital_request" sequence="1"/>
+    <menuitem id="menu_nexora_sources" name="Source entries" parent="menu_nexora_capital"
+              action="action_source_entry" sequence="2"/>
+    <menuitem id="menu_nexora_disbursements" name="Disbursements" parent="menu_nexora_capital"
+              action="action_disbursement" sequence="3"/>
+    <menuitem id="menu_nexora_proposals" name="Draft proposals" parent="menu_nexora_capital"
+              action="action_proposal" sequence="4"/>
+
+    <menuitem id="menu_nexora_governance" name="Governance" parent="menu_nexora_root" sequence="40"
+              groups="nexora_capital.group_reader"/>
+    <menuitem id="menu_nexora_authority" name="Authority matrix" parent="menu_nexora_governance"
+              action="action_authority" sequence="1" groups="nexora_capital.group_admin"/>
+    <menuitem id="menu_nexora_audit" name="Audit log" parent="menu_nexora_governance"
+              action="action_audit" sequence="2"/>
+</odoo>

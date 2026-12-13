@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_capital_request_list" model="ir.ui.view">
+        <field name="name">nexora.capital.request.list</field>
+        <field name="model">nexora.capital.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="project_id"/>
+                <field name="requester_id"/>
+                <field name="amount"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'submitted'"
+                       decoration-success="state in ('approved', 'reconciled')"
+                       decoration-warning="state == 'disbursed'"
+                       decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_capital_request_form" model="ir.ui.view">
+        <field name="name">nexora.capital.request.form</field>
+        <field name="model">nexora.capital.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"
+                            invisible="state != 'draft'" groups="nexora_capital.group_pm"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state != 'submitted'"
+                            groups="nexora_capital.group_approver,nexora_capital.group_executive"/>
+                    <button name="action_open_reject" type="object" string="Reject"
+                            invisible="state != 'submitted'"
+                            groups="nexora_capital.group_approver,nexora_capital.group_executive"/>
+                    <button name="action_record_disbursement" type="object" string="Record disbursement"
+                            invisible="state != 'approved'" groups="nexora_capital.group_finance"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft', 'submitted')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to draft"
+                            invisible="state != 'rejected'" groups="nexora_capital.group_pm"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,approved,disbursed,reconciled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="project_id" readonly="state != 'draft'"/>
+                            <field name="budget_id" readonly="state != 'draft'"/>
+                            <field name="requester_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="budget_remaining"/>
+                            <field name="idempotency_key" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="purpose" readonly="state != 'draft'" placeholder="What the capital will be used for"/>
+                    <group invisible="not rejection_reason">
+                        <field name="rejection_reason"/>
+                    </group>
+                    <notebook>
+                        <page string="Approval steps" name="steps">
+                            <field name="approval_step_ids" readonly="1">
+                                <list>
+                                    <field name="sequence"/>
+                                    <field name="name"/>
+                                    <field name="group_id"/>
+                                    <field name="state"/>
+                                    <field name="user_id"/>
+                                    <field name="decision_date"/>
+                                    <field name="comment"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Disbursement" name="disbursement">
+                            <field name="disbursement_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="amount"/>
+                                    <field name="state"/>
+                                    <field name="source_ref"/>
+                                    <field name="source_amount"/>
+                                    <field name="variance_amount"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <field name="note"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_capital_request_search" model="ir.ui.view">
+        <field name="name">nexora.capital.request.search</field>
+        <field name="model">nexora.capital.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="requester_id"/>
+                <filter name="submitted" string="Waiting for approval" domain="[('state', '=', 'submitted')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="mine" string="My requests" domain="[('requester_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_company" string="Legal entity" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_capital_request_graph" model="ir.ui.view">
+        <field name="name">nexora.capital.request.graph</field>
+        <field name="model">nexora.capital.request</field>
+        <field name="arch" type="xml">
+            <graph string="Capital requests" type="bar">
+                <field name="state"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_capital_request" model="ir.actions.act_window">
+        <field name="name">Capital requests</field>
+        <field name="res_model">nexora.capital.request</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="context">{'search_default_submitted': 0}</field>
+    </record>
+    <record id="view_reject_wizard" model="ir.ui.view">
+        <field name="name">nexora.reject.wizard.form</field>
+        <field name="model">nexora.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="request_id" readonly="1"/>
+                    <field name="reason" placeholder="Why this request is rejected"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Reject request" class="btn-primary"/>
+                    <button string="Discard" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

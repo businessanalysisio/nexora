@@ -1,0 +1,60 @@
+id,name,model_id,group_id/id,operation,domain
+nexora_org_company,Org unit company,nexora.org.unit,,crud,"[('company_id', 'in', company_ids)]"
+nexora_org_reader,Org unit reader,nexora.org.unit,nexora_capital.group_reader,r,
+nexora_org_pm,Org unit project manager,nexora.org.unit,nexora_capital.group_pm,cru,
+nexora_org_admin,Org unit admin,nexora.org.unit,nexora_capital.group_admin,crud,
+nexora_org_ai,Org unit agent,nexora.org.unit,nexora_capital.group_ai,r,
+nexora_budget_company,Budget company,nexora.project.budget,,crud,"[('company_id', 'in', company_ids)]"
+nexora_budget_reader,Budget reader,nexora.project.budget,nexora_capital.group_reader,r,
+nexora_budget_pm,Budget project manager,nexora.project.budget,nexora_capital.group_pm,crud,
+nexora_budget_admin,Budget admin,nexora.project.budget,nexora_capital.group_admin,crud,
+nexora_budget_ai,Budget agent,nexora.project.budget,nexora_capital.group_ai,r,
+nexora_bline_company,Budget line company,nexora.budget.line,,crud,"[('company_id', 'in', company_ids)]"
+nexora_bline_reader,Budget line reader,nexora.budget.line,nexora_capital.group_reader,r,
+nexora_bline_pm,Budget line project manager,nexora.budget.line,nexora_capital.group_pm,crud,
+nexora_bline_admin,Budget line admin,nexora.budget.line,nexora_capital.group_admin,crud,
+nexora_bline_ai,Budget line agent,nexora.budget.line,nexora_capital.group_ai,r,
+nexora_source_company,Source entry company,nexora.source.entry,,crud,"[('company_id', 'in', company_ids)]"
+nexora_source_reader,Source entry reader,nexora.source.entry,nexora_capital.group_reader,r,
+nexora_source_pm,Source entry project manager,nexora.source.entry,nexora_capital.group_pm,cru,
+nexora_source_finance,Source entry finance,nexora.source.entry,nexora_capital.group_finance,cru,
+nexora_source_admin,Source entry admin,nexora.source.entry,nexora_capital.group_admin,crud,
+nexora_source_ai,Source entry agent,nexora.source.entry,nexora_capital.group_ai,r,
+nexora_rule_company,Authority company,nexora.authority.rule,,crud,"[('company_id', 'in', company_ids)]"
+nexora_rule_reader,Authority reader,nexora.authority.rule,nexora_capital.group_reader,r,
+nexora_rule_admin,Authority admin,nexora.authority.rule,nexora_capital.group_admin,crud,
+nexora_rule_ai,Authority agent,nexora.authority.rule,nexora_capital.group_ai,r,
+nexora_req_company,Capital request company,nexora.capital.request,,crud,"[('company_id', 'in', company_ids)]"
+nexora_req_reader,Capital request reader,nexora.capital.request,nexora_capital.group_reader,r,
+nexora_req_pm,Capital request project manager,nexora.capital.request,nexora_capital.group_pm,crud,
+nexora_req_admin,Capital request admin,nexora.capital.request,nexora_capital.group_admin,ru,
+nexora_req_ai,Capital request agent,nexora.capital.request,nexora_capital.group_ai,r,
+nexora_step_company,Approval step company,nexora.approval.step,,crud,"[('company_id', 'in', company_ids)]"
+nexora_step_reader,Approval step reader,nexora.approval.step,nexora_capital.group_reader,r,
+nexora_step_ai,Approval step agent,nexora.approval.step,nexora_capital.group_ai,r,
+nexora_disb_company,Disbursement company,nexora.disbursement,,crud,"[('company_id', 'in', company_ids)]"
+nexora_disb_reader,Disbursement reader,nexora.disbursement,nexora_capital.group_reader,r,
+nexora_disb_finance,Disbursement finance,nexora.disbursement,nexora_capital.group_finance,cru,
+nexora_disb_ai,Disbursement agent,nexora.disbursement,nexora_capital.group_ai,r,
+nexora_audit_company,Audit company,nexora.audit.log,,crud,"[('company_id', 'in', company_ids)]"
+nexora_audit_reader,Audit reader,nexora.audit.log,nexora_capital.group_reader,r,
+nexora_audit_ai,Audit agent,nexora.audit.log,nexora_capital.group_ai,r,
+nexora_prop_company,Proposal company,nexora.ai.proposal,,crud,"[('company_id', 'in', company_ids)]"
+nexora_prop_reader,Proposal reader,nexora.ai.proposal,nexora_capital.group_reader,ru,
+nexora_prop_ai,Proposal agent,nexora.ai.proposal,nexora_capital.group_ai,cr,
+nexora_dash_company,Dashboard company,nexora.executive.dashboard,,crud,"[('company_id', 'in', company_ids)]"
+nexora_dash_reader,Dashboard reader,nexora.executive.dashboard,nexora_capital.group_reader,r,
+nexora_dash_admin,Dashboard admin,nexora.executive.dashboard,nexora_capital.group_admin,cr,
+nexora_dash_ai,Dashboard agent,nexora.executive.dashboard,nexora_capital.group_ai,r,
+nexora_wiz_company,Reject wizard company,nexora.reject.wizard,,crud,"[('company_id', 'in', company_ids)]"
+nexora_wiz_approver,Reject wizard approver,nexora.reject.wizard,nexora_capital.group_approver,cru,
+nexora_wiz_exec,Reject wizard executive,nexora.reject.wizard,nexora_capital.group_executive,cru,
+nexora_reader_sale,Reader contracts,sale.order,nexora_capital.group_reader,r,
+nexora_ai_sale,Agent contracts,sale.order,nexora_capital.group_ai,r,
+nexora_reader_project,Reader projects,project.project,nexora_capital.group_reader,r,
+nexora_ai_project,Agent projects,project.project,nexora_capital.group_ai,r,
+nexora_pm_project,Project manager projects,project.project,nexora_capital.group_pm,cru,
+nexora_reader_partner,Reader partners,res.partner,nexora_capital.group_reader,r,
+nexora_ai_partner,Agent partners,res.partner,nexora_capital.group_ai,r,
+nexora_reader_lead,Reader pipeline,crm.lead,nexora_capital.group_reader,r,
+nexora_ai_lead,Agent pipeline,crm.lead,nexora_capital.group_ai,r,

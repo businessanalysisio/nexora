@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.log
+backups/*.dump
+backups/*.tar.gz
+!backups/.gitkeep
+.odoo/
