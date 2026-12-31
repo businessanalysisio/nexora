@@ -79,6 +79,8 @@ docker compose up -d
 
 ## Documentation
 
+- [Product Requirements Document (PRD)](docs/PRD.md)
+
 - [Architecture](docs/architecture.md)
 - [Module boundaries](docs/module-boundaries.md)
 - [Data model](docs/data-model.md)
